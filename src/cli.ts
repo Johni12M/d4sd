@@ -147,6 +147,10 @@ const cmd = command({
     let password: string;
     if (args.password) {
       password = args.password;
+    } else if (process.env.D4SD_PASSWORD) {
+      // Passed by ultimate-downloader: avoids mangling special characters in argv
+      // and keeps the password out of the process list.
+      password = process.env.D4SD_PASSWORD;
     } else {
       password = (
         await inquirer.prompt([
